@@ -4,7 +4,7 @@
 **Date:** 12/13/26\
 **Repository:** https://github.com/mustafamclngn/trash-sorting-assistant-real-time-waste-detection
 
-## 📊 Current Status
+## Current Status
 
 | Milestone | Status | Notes |
 |---|---|---|
@@ -23,11 +23,11 @@
 - **Boxes per bin (train / val / test):** recyclable 15,260 / 4,721 / 1,907; biodegradable 13,024 / 4,450 / 1,545; residual 7,059 / 2,374 / 190.
 - **Preprocessing applied:** class-to-bin relabeling (`src/prepare_data.py`), resize to 640x640, YOLO augmentation during training (mosaic, color changes, flips, scaling).
 
-**Sample data preview:** ![Dataset Sample](../images/dataset_sample.jpg)
+**Sample data preview:** ![Dataset Sample](images/dataset_sample.jpg)
 
 ## 2. Training Progress
 
-**Training Curves (so far):** ![Training Curve](../images/results.png)
+**Training Curves (so far):** ![Training Curve](images/results.png)
 
 The losses are still going down and mAP is still going up at epoch 40, so the model has not fully converged yet.
 
@@ -40,7 +40,7 @@ The losses are still going down and mAP is still going up at epoch 40, so the mo
 
 Per bin (Ultralytics evaluation): recyclable 0.557, biodegradable 0.521, residual 0.434 mAP@0.5 (overall 0.504). Inference: 6.3 ms per image on the RTX 3060.
 
-![Confusion Matrix](../images/confusion_matrix.png)
+![Confusion Matrix](images/confusion_matrix.png)
 
 ## 3. Challenges Encountered & Solutions
 
