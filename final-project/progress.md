@@ -23,7 +23,9 @@
 - **Boxes per bin (train / val / test):** recyclable 15,260 / 4,721 / 1,907; biodegradable 13,024 / 4,450 / 1,545; residual 7,059 / 2,374 / 190.
 - **Preprocessing applied:** class-to-bin relabeling (`src/prepare_data.py`), resize to 640x640, YOLO augmentation during training (mosaic, color changes, flips, scaling).
 
-**Sample data preview:** ![Dataset Sample](images/dataset_sample.jpg)
+**Demo preview:** ![Demo examples](images/demo_examples.jpg)
+*Live webcam results: vegetable scraps → biodegradable, plastic bottle → recyclable, coffee sachet and plastic
+wrapper → residual.*
 
 ## 2. Training Progress
 
