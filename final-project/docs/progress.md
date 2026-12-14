@@ -55,7 +55,6 @@ Per bin (Ultralytics evaluation): recyclable 0.557, biodegradable 0.521, residua
 
 ## 4. Next Steps (Before Final Submission)
 
-- [ ] Train longer (curves were still improving at epoch 40) and compare with the current model
 - [x] Record the demo video
-- [ ] Finish the README (abstract, discussion, conclusion, architecture diagram)
+- [x] Finish the README (abstract, discussion, conclusion, architecture diagram)
 - [ ] Upload the final model weights and link them in the README
