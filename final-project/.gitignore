@@ -1,0 +1,14 @@
+# secrets
+.env
+# virtual environment
+.venv/
+# datasets and generated data (too big for GitHub)
+data/
+# model weights (upload best.pt as a GitHub Release or a Drive link instead)
+*.pt
+# training outputs (the figures we need are copied into images/)
+results/
+# own photos and screenshots
+own_test/
+screenshot_*.jpg
+__pycache__/
