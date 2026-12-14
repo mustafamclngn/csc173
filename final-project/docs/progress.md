@@ -2,7 +2,7 @@
 
 **Student:** Muhammad Mustafa M. Macalangan, 2023-0971\
 **Date:** 12/13/26\
-**Repository:** https://github.com/mustafamclngn/csc173/final-project
+**Repository:** https://github.com/mustafamclngn/csc173/tree/main/final-project
 
 ## 📊 Current Status
 
