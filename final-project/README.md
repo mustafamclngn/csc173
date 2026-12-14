@@ -1,7 +1,8 @@
 # Trash Sorting Assistant: Real-Time Waste Detection and Bin Recommendation for Household Segregation
 **CSC173 Intelligent Systems Final Project**  
 *Mindanao State University - Iligan Institute of Technology*  
-**Student:** Muhammad Mustafa M. Macalangan, 2023-0971    
+**Student:** Muhammad Mustafa M. Macalangan, 2023-0971\
+Project Repository: https://github.com/mustafamclngn/csc173/tree/main/final-project
 [![Python](https://img.shields.io/badge/Python-3.14-blue)](https://python.org) [![PyTorch](https://img.shields.io/badge/PyTorch-2.14-orange)](https://pytorch.org) [![Ultralytics](https://img.shields.io/badge/Ultralytics-YOLO11-purple)](https://github.com/ultralytics/ultralytics)
 
 ## Abstract
