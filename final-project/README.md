@@ -15,8 +15,8 @@ images on a laptop GPU. On the 605-image test split the fine-tuned model reaches
 mAP@0.5:0.95 = 0.322. Testing with a webcam showed that the model labels people and objects in the room as
 recyclable, so the demo adds a person filter and a central sorting zone. The model also missed real vegetable scraps,
 because the dataset's biodegradable images are stock photos of whole fruit, so the demo adds a zero-shot YOLO-World
-helper for food. The demo runs at about 9 to 23 frames per second.
-*(Final results sentence to be updated.)*
+helper for food. The demo runs at about 9 to 23 frames per second. The result is a working real-time assistant that sorts bottles, wrappers, sachets and vegetable scraps on a laptop
+webcam, and shows that the mismatch between public datasets and real household scenes is the main challenge.
 
 ## Table of Contents
 - [Trash Sorting Assistant: Real-Time Waste Detection and Bin Recommendation for Household Segregation](#trash-sorting-assistant-real-time-waste-detection-and-bin-recommendation-for-household-segregation)
@@ -85,15 +85,26 @@ wrapper → residual.*
   residual 7,059 / 2,374 / 190.
 - **Preprocessing:** labels rewritten from material classes to bin ids (`src/prepare_data.py`); images resized to
   640x640 by YOLO.
-
+- **Augmentation (Ultralytics defaults):** mosaic (turned off for the last 10 epochs), HSV color jitter (hue 0.015,
+  saturation 0.7, value 0.4), translation 0.1, scale 0.5, horizontal flip 0.5.
 ![Dataset Sample](images/dataset_sample.jpg)
 *Training batch with bin labels (0 = recyclable, 1 = biodegradable, 2 = residual). Images from TACO [3] and the
 Mendeley Trash Detection Dataset [4].*
-- **Augmentation (Ultralytics defaults):** mosaic (turned off for the last 10 epochs), HSV color jitter (hue 0.015,
-  saturation 0.7, value 0.4), translation 0.1, scale 0.5, horizontal flip 0.5.
 
 ### Architecture
-*(Architecture diagram to be updated.)*
+```mermaid
+flowchart LR
+    A[Webcam frame] --> B[YOLO11s fine-tuned<br>3 bins]
+    A --> C[YOLO-World<br>food words]
+    A --> D[YOLO11n<br>people]
+    B --> E[Filters: box size,<br>person overlap, sorting zone]
+    C --> E
+    D --> E
+    E --> F[Biggest box]
+    F --> G[Vote over 8 frames]
+    G --> H[Bin + tip on screen]
+```
+
 - **Pipeline:** webcam frame → YOLO11s (bins), YOLO-World (food) and YOLO11n (people) → filters (box size, person overlap, sorting
   zone) → biggest remaining box → confidence-weighted vote over the last 8 frames → bin and tip shown on screen.
 - **Detector:** YOLO11s [2] (9.4 M parameters), COCO-pretrained, all layers fine-tuned.
@@ -179,7 +190,13 @@ Demo video: [CSC173_Macalangan_Final.mp4](demo/CSC173_Macalangan_Final.mp4)
   - The training data has no images of people or rooms without trash; without the demo rules the model labels a
     person close to the camera, or a picture on the wall, as recyclable.
   - Training curves were still improving at epoch 40, so the model may not have fully converged.
-- **Insights:** *(to be updated)*
+- **Insights:**
+  - Test scores and real-world behavior can differ a lot. Biodegradable scored AP50 0.555 on the test set but
+    0.00 on real vegetable scraps, because the test images are the same kind of stock photos as the training images.
+  - Simple rules around the model (person filter, sorting zone, frame voting) fixed most of the webcam mistakes
+    without retraining.
+  - Zero-shot detection (YOLO-World) can fill a gap in the training data, but it should be reported separately so
+    the fine-tuning results stay honest.
 
 ## Ethical Considerations
 - **Bias:** both datasets contain few Philippine products, and residual waste is under-represented, so the
@@ -193,7 +210,10 @@ Demo video: [CSC173_Macalangan_Final.mp4](demo/CSC173_Macalangan_Final.mp4)
 - **Licenses:** TACO and the Mendeley Trash Detection Dataset are CC BY 4.0 and are credited in the references.
 
 ## Conclusion
-*(to be updated)*\
+This project fine-tuned YOLO11s on two public datasets mapped to RA 9003 bins and raised mAP@0.5 from 0.134 to
+0.519 over the COCO baseline. With a person filter, a sorting zone, frame voting and a YOLO-World food helper, the
+assistant sorts common household waste live on a laptop webcam. The main lesson is that the training data must look
+like the place where the model is used: household photos of local packaging and food scraps would improve it most.\
 Future directions:\
 (1) add special waste and more local items such as sachets and snack wrappers;\
 (2) add background images of people and rooms from many places so the model itself stops mistaking them for waste;\
@@ -221,6 +241,7 @@ downloads its weights) plus PyTorch with CUDA, installed separately
 src/     config.py bins.py download_taco.py prepare_data.py train.py evaluate.py demo.py test_own_photos.py
 docs/    proposal.md  progress.md
 images/  figures for this README
+demo/    demo video
 ```
 
 ## References
