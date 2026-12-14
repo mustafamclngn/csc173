@@ -2,7 +2,7 @@
 
 **Student:** Muhammad Mustafa M. Macalangan, 2023-0971\
 **Date:** 12/13/26\
-**Repository:** https://github.com/mustafamclngn/trash-sorting-assistant-real-time-waste-detection
+**Repository:** https://github.com/mustafamclngn/csc173/final-project
 
 ## 📊 Current Status
 
@@ -56,6 +56,6 @@ Per bin (Ultralytics evaluation): recyclable 0.557, biodegradable 0.521, residua
 ## 4. Next Steps (Before Final Submission)
 
 - [ ] Train longer (curves were still improving at epoch 40) and compare with the current model
-- [ ] Record the demo video
+- [x] Record the demo video
 - [ ] Finish the README (abstract, discussion, conclusion, architecture diagram)
 - [ ] Upload the final model weights and link them in the README
