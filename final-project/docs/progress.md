@@ -11,9 +11,9 @@
 | Dataset preparation | Done | TACO + Mendeley mapped to 3 bins |
 | Initial training | Done | YOLO11s, 40 epochs on a local RTX 3060 Laptop GPU |
 | Baseline evaluation | Done | COCO model without fine-tuning vs fine-tuned |
-| Live webcam demo | Working | person filter and sorting zone added after testing |
-| Final model and demo video | Pending | see Next Steps |
-| Final README | In progress | results added, abstract/conclusion not final |
+| Live webcam demo | Done | person filter and sorting zone added after testing |
+| Final model and demo video | Done | see Next Steps |
+| Final README | Done | results added, abstract/conclusion not final |
 
 ## 1. Dataset Progress
 
