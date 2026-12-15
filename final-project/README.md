@@ -254,4 +254,7 @@ demo/    demo video
 [6] J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, "How transferable are features in deep neural networks?" in *Proc. NeurIPS*, 2014.  
 [7] Republic Act No. 9003, Ecological Solid Waste Management Act of 2000, Philippines.  
 [8] M. Yang and G. Thung, "Classification of trash for recyclability status," CS229 Project Report, Stanford University, 2016.  
-[9] T. Cheng, L. Song, Y. Ge, W. Liu, X. Wang, and Y. Shan, "YOLO-World: Real-time open-vocabulary object detection," in *Proc. CVPR*, 2024.
+[9] T. Cheng, L. Song, Y. Ge, W. Liu, X. Wang, and Y. Shan, "YOLO-World: Real-time open-vocabulary object detection," in *Proc. CVPR*, 2024.  
+
+## Github Pages  
+View the project repository: https://github.com/mustafamclngn/trash-sorting-assistant-real-time-waste-detection
