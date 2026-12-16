@@ -52,9 +52,3 @@ Per bin (Ultralytics evaluation): recyclable 0.557, biodegradable 0.521, residua
 | Retraining with whole-frame boxes removed did not improve results | Documented | Kept the original data; handled the problem in the demo instead |
 | Local snack wrappers and sachets are rarely detected | Ongoing | Residual training data is outdoor litter (TACO); will be reported as a limitation |
 | No special waste data | Documented | Project uses 3 bins; listed as a limitation |
-
-## 4. Next Steps (Before Final Submission)
-
-- [x] Record the demo video
-- [x] Finish the README (abstract, discussion, conclusion, architecture diagram)
-- [ ] Upload the final model weights and link them in the README
