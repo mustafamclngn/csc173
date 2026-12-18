@@ -1,7 +1,7 @@
 # Cebuano Shortcut Normalization: Restoring Texting Shortcuts to Full Words
 **CSC173 Intelligent Systems Midterm Project**\
 *Mindanao State University - Iligan Institute of Technology*\
-**Student:** Keane Pharelle Ledesma, 2023-0079\
+**Student:** Muhammad Mustafa M. Macalangan, 2023-0971\
 **Semester:** AY 2026-2027 Sem 1
 
 [![Python](https://img.shields.io/badge/Python-3.12+-blue)](https://python.org) [![Model](https://img.shields.io/badge/Model-ByT5--small-orange)](https://huggingface.co/keaneph/cebuano-shortcut-byt5)
